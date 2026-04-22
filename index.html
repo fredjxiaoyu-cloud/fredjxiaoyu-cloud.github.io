@@ -1,268 +1,272 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>余佳献 - Java高级工程师</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>余佳献 - Java 开发工程师 | 简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        body {
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            background: #121212;
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.7;
+        }
 
-html {
-    scroll-behavior: smooth;
-}
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+        }
 
-body {
-    font-family: "Segoe UI", "PingFang SC", sans-serif;
-    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    color: #fff;
-}
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #333;
+        }
 
-/* ===== 容器 ===== */
+        .header h1 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
 
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 60px auto;
-}
+        .header p {
+            color: #aaa;
+            font-size: 16px;
+        }
 
-/* ===== 卡片 ===== */
+        .base {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 24px;
+            background: #252525;
+            border-radius: 14px;
+            margin-bottom: 40px;
+        }
 
-.section {
-    background: rgba(255,255,255,0.06);
-    backdrop-filter: blur(14px);
-    border-radius: 16px;
-    padding: 40px;
-    margin-bottom: 60px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-    opacity: 0;
-    transform: translateY(60px);
-    transition: all 0.9s cubic-bezier(.215,.61,.355,1);
-}
+        .base > div {
+            flex: 1;
+            min-width: 260px;
+        }
 
-.section.show {
-    opacity: 1;
-    transform: translateY(0);
-}
+        .base p {
+            margin: 8px 0;
+            color: #ccc;
+            font-size: 15px;
+        }
 
-/* 左右交替动画 */
+        a {
+            color: #4fc3f7;
+            text-decoration: none;
+        }
 
-.left {
-    transform: translateX(-80px);
-}
+        a:hover {
+            text-decoration: underline;
+        }
 
-.right {
-    transform: translateX(80px);
-}
+        section {
+            margin-bottom: 45px;
+        }
 
-.left.show, .right.show {
-    transform: translateX(0);
-}
+        section h2 {
+            font-size: 22px;
+            color: #4fc3f7;
+            margin-bottom: 22px;
+            padding-left: 14px;
+            border-left: 5px solid #4fc3f7;
+        }
 
-/* ===== 标题 ===== */
+        ul {
+            list-style: none;
+        }
 
-h1 {
-    font-size: 40px;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
+        li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+            color: #d0d0d0;
+            font-size: 15px;
+        }
 
-h2 {
-    margin-bottom: 25px;
-    font-size: 24px;
-    color: #00f5d4;
-    letter-spacing: 1px;
-}
+        li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #4fc3f7;
+            font-weight: bold;
+        }
 
-/* ===== 基本信息 ===== */
+        p {
+            font-size: 15px;
+            color: #d0d0d0;
+            line-height: 1.7;
+        }
 
-.basic-info {
-    opacity: 0.85;
-    line-height: 1.8;
-    font-size: 16px;
-}
+        .job, .project {
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px dashed #333;
+        }
 
-/* ===== 技能块 ===== */
+        .job:last-child, .project:last-child {
+            border-bottom: none;
+        }
 
-.skill-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
+        .job strong {
+            color: #fff;
+            font-size: 17px;
+            display: block;
+            margin-bottom: 12px;
+        }
 
-.skill-item {
-    background: rgba(255,255,255,0.08);
-    padding: 20px;
-    border-radius: 12px;
-    transition: 0.3s;
-}
+        .project h3 {
+            color: #fff;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
 
-.skill-item:hover {
-    transform: translateY(-6px);
-    background: rgba(255,255,255,0.12);
-}
+        .project p {
+            color: #aaa;
+            margin: 8px 0;
+        }
 
-/* ===== 时间轴 ===== */
-
-.timeline {
-    border-left: 2px solid #00f5d4;
-    padding-left: 25px;
-}
-
-.timeline-item {
-    margin-bottom: 35px;
-}
-
-.timeline-item h3 {
-    font-size: 18px;
-    color: #00ffd5;
-}
-
-.timeline-item span {
-    font-size: 14px;
-    opacity: 0.7;
-}
-
-/* ===== 项目 ===== */
-
-.project {
-    margin-bottom: 30px;
-}
-
-.project-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #00ffd5;
-    margin-bottom: 10px;
-}
-
-.project ul {
-    padding-left: 18px;
-    line-height: 1.8;
-    opacity: 0.9;
-}
-
-/* ===== 页脚 ===== */
-
-.footer {
-    text-align: center;
-    margin-top: 60px;
-    opacity: 0.6;
-}
-
-/* ===== 响应式 ===== */
-
-@media(max-width:768px){
-    .section {
-        padding: 25px;
-    }
-}
-</style>
+        .project-desc {
+            background: #222;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #4fc3f7;
+        }
+    </style>
 </head>
 
 <body>
-
-<div class="container">
-
-    <div class="section">
-        <h1>余佳献</h1>
-        <div class="basic-info">
-            Java高级开发工程师 · 五年经验<br>
-            18571417688 · fredjxiaoyu@gmail.com<br>
-            擅长高并发交易系统 · 分布式架构 · 电商履约链路设计
+    <div class="container">
+        <div class="header">
+            <h1>余佳献</h1>
+            <p>Java 开发工程师｜5年经验｜求职意向：后端开发 / 微服务架构 / 技术负责人</p>
         </div>
-    </div>
 
-    <div class="section left">
-        <h2>核心技术能力</h2>
-        <div class="skill-grid">
-            <div class="skill-item">Spring Boot / MVC / Security</div>
-            <div class="skill-item">MyBatis-Plus + MySQL 建模优化</div>
-            <div class="skill-item">Redis 高并发缓存设计</div>
-            <div class="skill-item">RocketMQ 异步解耦</div>
-            <div class="skill-item">Elasticsearch 搜索架构</div>
-            <div class="skill-item">XXL-Job 分布式调度</div>
-            <div class="skill-item">WebSocket 实时通信</div>
-            <div class="skill-item">Linux + Nginx 部署运维</div>
+        <div class="base">
+            <div>
+                <p>性别：男</p>
+                <p>生日：1999</p>
+                <p>籍贯：湖北孝感</p>
+                <p>个人主页：<a href="https://fredjxiaoyu-cloud.github.io" target="_blank">fredjxiaoyu-cloud.github.io</a></p>
+            </div>
+            <div>
+                <p>电话：18571417688</p>
+                <p>邮箱：fredjxiaoyu@gmail.com</p>
+                <p>求职状态：在职，看机会</p>
+            </div>
         </div>
-    </div>
 
-    <div class="section right">
-        <h2>工作经历</h2>
-        <div class="timeline">
+        <section>
+            <h2>专业技能</h2>
+            <ul>
+                <li>熟练掌握 Spring Boot / Spring MVC / Spring Security / AOP，具备完整权限体系与安全架构设计经验</li>
+                <li>精通 MyBatis-Plus + MySQL 开发，擅长数据表结构设计、索引优化、SQL 调优与事务控制</li>
+                <li>熟练使用 Redis 实现分布式缓存、热点数据处理、缓存一致性、分布式锁、登录态管理</li>
+                <li>掌握 RocketMQ 异步解耦、流量削峰、消息可靠性保障；熟练使用 XXL-Job 分布式任务调度</li>
+                <li>具备 Elasticsearch / Solr 全文检索服务搭建、分词优化、查询性能调优能力</li>
+                <li>熟悉 Spring Cloud 微服务生态（Nacos、Gateway、OpenFeign），具备从 0 到 1 架构设计与落地经验</li>
+                <li>熟练 Linux + Nginx 部署、Maven 多模块构建、小程序登录 / 支付 / 退款全流程对接</li>
+            </ul>
+        </section>
 
-            <div class="timeline-item">
-                <h3>改装宇宙 · 项目负责人</h3>
-                <span>2023.12 - 2026.03</span>
-                <p>主导多端统一电商系统架构设计，构建完整交易闭环与营销体系，实现从下单到履约交付的全流程数字化。</p>
+        <section>
+            <h2>教育背景</h2>
+            <p><strong>2017.06-2020.06｜武汉工程职业技术学院｜计算机网络技术（专科）</strong></p>
+            <p>主修课程：Java 程序设计、C++、PHP、Linux 操作系统、路由与交换技术、数据库原理</p>
+            <p>相关证书：高级软件工程师、高级数据库管理工程师、信息系统集成管理工程师</p>
+        </section>
+
+        <section>
+            <h2>工作经历</h2>
+            <div class="job">
+                <strong>2021.09-2023.11｜武汉趣改信息科技有限公司｜Java 开发工程师</strong>
+                <ul>
+                    <li>负责业务需求拆解、接口文档编写、后端接口开发、CRUD 实现与前后端联调</li>
+                    <li>完成项目测试、生产环境部署、服务器日常维护、线上问题快速定位与修复</li>
+                    <li>参与数据库设计、代码 review、功能迭代与版本发布，保障系统稳定运行</li>
+                </ul>
+            </div>
+            <div class="job">
+                <strong>2023.12-2026.03｜改装宇宙｜项目负责人 & 核心后端开发</strong>
+                <ul>
+                    <li>主导需求分析、技术方案设计、系统架构搭建、数据库表结构设计与核心业务开发</li>
+                    <li>负责项目进度管理、接口规范制定、团队协作、版本发布与线上问题排查</li>
+                    <li>完成高并发场景优化、分布式系统设计、数据一致性保障与性能调优</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>项目经验（完整版）</h2>
+
+            <div class="project">
+                <h3>项目一：去改吧（小程序 / APP / WEB 三端统一平台）</h3>
+                <p>访问地址：<a href="http://www.qugaiba.com" target="_blank">www.qugaiba.com</a></p>
+                <p>技术栈：Spring Boot、Spring MVC、MyBatis、Spring Security、JWT、MySQL、Redis、Solr</p>
+                <div class="project-desc">
+                    面向改装车门店的数字化管理平台，提供商品展示、改装清单、合同生成、在线业务管理等能力，系统稳定支撑多端业务运行。
+                </div>
+                <ul>
+                    <li>负责商品、改装清单、合同生成等核心模块设计与接口开发，保障三端数据一致性</li>
+                    <li>基于 Spring Security + JWT 实现统一认证体系，支持微信登录与细粒度权限控制</li>
+                    <li>使用 Redis 实现登录态管理、多端挤号控制，提升账号安全与并发处理能力</li>
+                    <li>基于 Solr 构建商品与车型检索服务，优化索引结构，大幅提升搜索响应速度</li>
+                    <li>通过 SQL 优化、索引优化、多级缓存策略降低慢查询，提升系统整体性能</li>
+                    <li>独立负责生产环境部署、服务器配置、线上问题排查与系统稳定性保障</li>
+                </ul>
             </div>
 
-            <div class="timeline-item">
-                <h3>武汉趣改信息科技有限公司 · Java工程师</h3>
-                <span>2021.09 - 2023.11</span>
-                <p>负责核心业务模块开发、接口设计、部署上线与服务器维护，保障系统稳定运行。</p>
+            <div class="project">
+                <h3>项目二：玩车速改小程序（项目负责人）</h3>
+                <p>技术栈：Spring Boot、MyBatis-Plus、MySQL、Redis、RocketMQ、Elasticsearch、XXL-Job、WebSocket</p>
+                <div class="project-desc">
+                    汽车改装件垂直电商小程序，构建“线上选购 + 门店安装 + 售后质保”全闭环履约体系。
+                </div>
+                <ul>
+                    <li>主导需求梳理、功能拆解、技术方案设计、数据库设计与项目全流程管理</li>
+                    <li>设计订单履约全流程，实现订单、支付、库存、预约、售后一体化管理</li>
+                    <li>实现优惠券、满减、抽奖等营销体系，支持运营灵活配置</li>
+                    <li>设计高并发库存控制方案，解决超卖问题，保障大促高峰期订单稳定性</li>
+                    <li>基于 Redis + RocketMQ 实现核心链路异步解耦，提升系统吞吐量</li>
+                </ul>
             </div>
 
-        </div>
+            <div class="project">
+                <h3>项目三：改装宇宙电商平台（多端微服务系统）（项目负责人）</h3>
+                <p>访问地址：<a href="http://www.recar-verse.com" target="_blank">www.recar-verse.com</a></p>
+                <p>技术栈：Spring Cloud、Spring Boot、Spring Security、MyBatis-Plus、MySQL、Redis、RocketMQ、Elasticsearch、XXL-Job、WebSocket</p>
+                <div class="project-desc">
+                    多端一体化微服务电商平台，包含小程序、海外站、平台ERP、门店B端管理系统，实现商品、交易、营销、库存、财务、会员全业务闭环。
+                </div>
+                <ul>
+                    <li>主导 Spring Cloud 微服务架构设计、模块拆分、接口规范制定与分布式部署</li>
+                    <li>设计秒杀、优惠券、会员价、积分抵扣等完整营销体系与复杂优惠叠加计算</li>
+                    <li>开发企业级 ERP 模块：采购、库存、出入库、库存预警、自动盘点、自动扣减</li>
+                    <li>实现财务自动对账系统，三单匹配、差异校验，效率较人工提升 80%</li>
+                    <li>基于 Redis 实现热点缓存、限流、分布式锁，支撑高并发交易场景</li>
+                    <li>使用 RocketMQ 保证数据异步同步与 MySQL、ES 数据最终一致性</li>
+                    <li>基于 WebSocket 实现商家与用户实时聊天，接入支付、退款、物流全链路</li>
+                </ul>
+            </div>
+        </section>
     </div>
-
-    <div class="section left">
-        <h2>代表项目</h2>
-
-        <div class="project">
-            <div class="project-title">改装宇宙多端电商平台</div>
-            <ul>
-                <li>设计秒杀、会员体系、优惠叠加计算规则</li>
-                <li>基于 Redis + MQ 实现高并发交易优化</li>
-                <li>Elasticsearch 构建全局搜索与数据同步</li>
-                <li>Spring Security + JWT 统一认证体系</li>
-            </ul>
-        </div>
-
-        <div class="project">
-            <div class="project-title">玩车速改小程序</div>
-            <ul>
-                <li>构建订单履约链路与库存并发控制</li>
-                <li>实现优惠券、满减与抽奖营销系统</li>
-                <li>负责数据库建模与线上部署</li>
-            </ul>
-        </div>
-
-    </div>
-
-    <div class="section right">
-        <h2>核心优势</h2>
-        <p>
-            ✔ 具备从 0 到 1 系统架构搭建能力<br><br>
-            ✔ 熟悉高并发电商交易链路设计<br><br>
-            ✔ 熟练缓存 + 消息队列 + 搜索引擎组合优化<br><br>
-            ✔ 可独立完成部署、排障与线上稳定性保障
-        </p>
-    </div>
-
-    <div class="footer">
-        © 2026 余佳献 · Java Backend Engineer
-    </div>
-
-</div>
-
-<script>
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting){
-            entry.target.classList.add("show");
-        }
-    });
-},{ threshold: 0.2 });
-
-document.querySelectorAll(".section").forEach(section => {
-    observer.observe(section);
-});
-</script>
-
 </body>
 </html>
